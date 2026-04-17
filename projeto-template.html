@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDITAR: Título da aba do navegador -->
+<title>NOME DO PROJETO — Luís Felipe</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0e0e0e; --surface: #161616; --border: #222; --text: #f0ede8; --muted: #888; --accent: #c8f060; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.6; }
+  .voltar { position: fixed; top: 24px; left: 24px; z-index: 100; padding: 12px 24px; background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 14px; transition: 0.2s; }
+  .voltar:hover { border-color: var(--accent); color: var(--accent); }
+  
+  .projeto-header { padding: 140px 48px 60px; text-align: center; max-width: 900px; margin: 0 auto; }
+  .projeto-categoria { display: inline-block; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(200,240,96,0.3); padding: 6px 14px; margin-bottom: 20px; }
+  .projeto-titulo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 64px); letter-spacing: -2px; margin-bottom: 16px; }
+  .projeto-subtitulo { font-size: 20px; color: var(--muted); margin-bottom: 24px; }
+  .projeto-desc { font-size: 16px; color: var(--muted); max-width: 600px; margin: 0 auto 32px; line-height: 1.8; }
+  .projeto-tags { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+  .projeto-tags span { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 16px; border: 1px solid var(--border); color: var(--muted); }
+  .projeto-ano { font-size: 12px; color: var(--muted); }
+  
+  .capa-container { padding: 0 48px 60px; max-width: 1200px; margin: 0 auto; }
+  .capa-img { width: 100%; height: auto; display: block; border-radius: 4px; }
+  .placeholder-capa { width: 100%; height: 400px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; }
+  
+  .projeto-secao { padding: 60px 48px; max-width: 1100px; margin: 0 auto; }
+  .secao-titulo { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 24px; margin-bottom: 16px; color: var(--text); }
+  .secao-texto { font-size: 16px; color: var(--muted); line-height: 1.8; margin-bottom: 24px; max-width: 700px; }
+  
+  .imagem-grande { width: 100%; margin-bottom: 16px; }
+  .imagem-grande img { width: 100%; height: auto; display: block; border-radius: 4px; }
+  
+  .grid-imagens { display: grid; gap: 16px; margin-bottom: 32px; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .grid-imagens img { width: 100%; height: auto; display: block; border-radius: 4px; }
+  
+  .video-container { position: relative; padding-bottom: 56.25%; height: 0; margin-bottom: 32px; }
+  .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+  
+  .creditos { padding: 60px 48px; max-width: 800px; margin: 0 auto; border-top: 1px solid var(--border); }
+  .credito-item { margin-bottom: 16px; }
+  .credito-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .credito-valor { font-size: 16px; color: var(--text); }
+  
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 9999; align-items: center; justify-content: center; }
+  .lightbox.active { display: flex; }
+  .lightbox img { max-width: 90%; max-height: 90%; object-fit: contain; }
+  .lightbox-fechar { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 40px; cursor: pointer; }
+  
+  footer { padding: 40px 48px; border-top: 1px solid var(--border); text-align: center; }
+  footer p { font-size: 13px; color: var(--muted); }
+  
+  @media (max-width: 768px) {
+    .projeto-header, .capa-container, .projeto-secao, .creditos { padding-left: 24px; padding-right: 24px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<a href="portfolio-unificado.html" class="voltar">← Voltar ao Portfólio</a>
+
+<!-- ===================================================== -->
+<!-- EDITAR: CABEÇALHO DO PROJETO                           -->
+<!-- ===================================================== -->
+<section class="projeto-header">
+  <!-- EDITAR: Categoria -->
+  <div class="projeto-categoria">IDENTIDADE VISUAL</div>
+  
+  <!-- EDITAR: Título -->
+  <h1 class="projeto-titulo">NOME DO PROJETO</h1>
+  
+  <!-- EDITAR: Subtítulo -->
+  <p class="projeto-subtitulo">Um subtítulo aqui</p>
+  
+  <!-- EDITAR: Descrição -->
+  <p class="projeto-desc">
+    Descrição do projeto. Fale sobre o cliente, o desafio, a solução e o resultado.
+    Múltiplos parágrafos podem ser adicionados.
+  </p>
+  
+  <!-- EDITAR: Tags -->
+  <div class="projeto-tags">
+    <span>Branding</span>
+    <span>Design</span>
+    <span>2025</span>
+  </div>
+  
+  <div class="projeto-ano">2025</div>
+</section>
+
+<!-- ===================================================== -->
+<!-- CAPA DO PROJETO                                     -->
+<!-- ===================================================== -->
+<section class="capa-container">
+  <!-- EDITAR: Caminho da imagem -->
+  <img src="imagens/NOME/capa.png" alt="Capa" class="capa-img" 
+       onerror="this.outerHTML='<div class=placeholder-capa>Adicionar /imagens/NOME/capa.png</div>'">
+</section>
+
+<!-- ===================================================== -->
+<!-- SEÇÃO 1                                          -->
+<!-- ===================================================== -->
+<section class="projeto-secao">
+  <h2 class="secao-titulo">Título da Seção</h2>
+  <p class="secao-texto">Seu texto explicativo aqui.</p>
+  <div class="imagem-grande">
+    <img src="imagens/NOME/img1.png" alt="" onerror="this.style.display='none'">
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- SEÇÃO 2 - GRID 2 COLUNAS                           -->
+<!-- ===================================================== -->
+<section class="projeto-secao">
+  <div class="grid-imagens grid-2">
+    <img src="imagens/NOME/img2.png" alt="" onerror="this.style.display='none'">
+    <img src="imagens/NOME/img3.png" alt="" onerror="this.style.display='none'">
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- SEÇÃO 3 - GRID 3 COLUNAS                           -->
+<!-- ===================================================== -->
+<section class="projeto-secao">
+  <div class="grid-imagens grid-3">
+    <img src="imagens/NOME/img4.png" alt="" onerror="this.style.display='none'">
+    <img src="imagens/NOME/img5.png" alt="" onerror="this.style.display='none'">
+    <img src="imagens/NOME/img6.png" alt="" onerror="this.style.display='none'">
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- SEÇÃO 4 - VÍDEO                                   -->
+<!-- ===================================================== -->
+<section class="projeto-secao">
+  <!-- Para YouTube: vá em Compartilhar → Incorporar → copie o src -->
+  <div class="video-container">
+    <iframe src="" allowfullscreen></iframe>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- CRÉDITOS                                          -->
+<!-- ===================================================== -->
+<section class="creditos">
+  <div class="credito-item">
+    <div class="credito-label">Cliente</div>
+    <div class="credito-valor">NOME DO CLIENTE</div>
+  </div>
+  <div class="credito-item">
+    <div class="credito-label">Serviços</div>
+    <div class="credito-valor">Branding, Identidade Visual</div>
+  </div>
+  <div class="credito-item">
+    <div class="credito-label">Ano</div>
+    <div class="credito-valor">2025</div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Luís Felipe Ramos de Almeida — Designer Gráfico & Branding</p>
+</footer>
+
+<div class="lightbox" onclick="this.classList.remove('active')">
+  <span class="lightbox-fechar">&times;</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+document.querySelectorAll('img').forEach(function(img) {
+  if(img.src && !img.outerHTML.includes('placeholder')) {
+    img.style.cursor = 'zoom-in';
+    img.onclick = function() {
+      document.getElementById('lightbox-img').src = this.src;
+      document.querySelector('.lightbox').classList.add('active');
+    };
+  }
+});
+</script>
+
+</body>
+</html>
